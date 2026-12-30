@@ -30,7 +30,7 @@ def load_results(min_quality: float) -> pd.DataFrame:
         sys.exit("results.csv is empty — nothing to plot.")
 
     # Coerce year to a nullable integer; drop rows with no usable date.
-    df["year"] = pd.to_numeric(df["date"], errors="coerce")
+    df["year"] = pd.to_numeric(df["year"], errors="coerce")
     missing = df["year"].isna().sum()
     if missing:
         print(f"Note: {missing} document(s) have no parseable year and are excluded from time plots.")

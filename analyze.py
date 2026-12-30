@@ -39,17 +39,19 @@ def load_spacy():
     return nlp
 
 
-def load_metadata(ark: str) -> tuple[str, str]:
-    """Title + year from the <ark>.meta.json sidecar written by fetch.py."""
+def load_metadata(ark: str) -> tuple[str, str, str]:
+    """Title + year + full date from the <ark>.meta.json sidecar written by fetch.py."""
     meta_file = config.RAW_DIR / f"{ark}.meta.json"
     if not meta_file.exists():
-        return "", ""
+        return "", "", ""
     meta = json.loads(meta_file.read_text(encoding="utf-8"))
     title = meta.get("title", "")[:200]
     date = meta.get("date", "")
     m = _YEAR_RE.search(date)
     year = m.group(0) if m else date
-    return title, year
+    d = re.search(r"\b((?:18|19|20)\d{2})-(\d{2})-(\d{2})\b", date)
+    full_date = d.group(0) if d else year
+    return title, year, full_date
 
 
 def analyze_doc(nlp, text: str) -> dict:
@@ -92,7 +94,8 @@ def ocr_quality_of(ark: str) -> float:
 
 
 def analyze_all() -> pd.DataFrame:
-    clean_files = sorted(config.CLEAN_DIR.glob("*.txt"))
+    clean_files = [f for f in sorted(config.CLEAN_DIR.glob("*.txt"))
+                   if config.in_scope(f.stem)]
     if not clean_files:
         sys.exit("No cleaned files in data/clean — run fetch.py then clean.py first.")
 
@@ -102,18 +105,19 @@ def analyze_all() -> pd.DataFrame:
         ark = cf.stem
         print(f"[{i}/{len(clean_files)}] analyzing {ark}...")
         text = cf.read_text(encoding="utf-8")
-        title, year = load_metadata(ark)
+        title, year, full_date = load_metadata(ark)
         metrics = analyze_doc(nlp, text)
         rows.append({
             "ark": ark,
             "title": title,
-            "date": year,
+            "date": full_date,
+            "year": year,
             **metrics,
             "ocr_quality": ocr_quality_of(ark),
         })
 
     df = pd.DataFrame(rows, columns=[
-        "ark", "title", "date", "total_words", "content_words",
+        "ark", "title", "date", "year", "total_words", "content_words",
         "pos_hits", "neg_hits", "sentiment_score", "ocr_quality",
     ])
     df.to_csv(config.RESULTS_CSV, index=False)

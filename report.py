@@ -53,15 +53,30 @@ def _img_tag(path: Path, caption: str) -> str:
     )
 
 
+def _load_links() -> dict[str, str]:
+    """Map ark id -> URL from links.txt (the ark is the last path segment)."""
+    f = config.ROOT / "links.txt"
+    if not f.exists():
+        return {}
+    urls = [u.strip() for u in f.read_text(encoding="utf-8").splitlines() if u.strip()]
+    return {u.rstrip("/").rsplit("/", 1)[-1]: u for u in urls}
 def _table_html(df: pd.DataFrame) -> str:
     """Sortable HTML table (sorting handled by a tiny inline script)."""
     headers = "".join(
         f'<th onclick="sortTable({i})">{html.escape(c)}</th>'
         for i, c in enumerate(df.columns)
     )
+    links = _load_links()
     rows = []
     for _, row in df.iterrows():
-        cells = "".join(f"<td>{html.escape(str(v))}</td>" for v in row)
+        cells = []
+        for col, v in row.items():
+            text = html.escape(str(v))
+            url = links.get(str(row.get("ark", "")))
+            if col == "title" and url:
+                text = f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{text}</a>'
+            cells.append(f"<td>{text}</td>")
+        cells = "".join(cells)
         rows.append(f"<tr>{cells}</tr>")
     return (
         f'<table id="results"><thead><tr>{headers}</tr></thead>'
@@ -106,7 +121,7 @@ def build(min_quality: float, top_words: int = 100) -> None:
 
     # Headline numbers.
     n_docs = len(df)
-    years = pd.to_numeric(df.get("date"), errors="coerce").dropna()
+    years = pd.to_numeric(df["year"] if "year" in df else df["date"], errors="coerce").dropna()
     year_range = f"{int(years.min())}–{int(years.max())}" if not years.empty else "n/a"
     mean_sent = round(df["sentiment_score"].mean(), 3) if "sentiment_score" in df else "n/a"
     total_words = int(df["total_words"].sum()) if "total_words" in df else 0
