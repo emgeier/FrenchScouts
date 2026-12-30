@@ -163,6 +163,7 @@ def build(min_quality: float, top_words: int = 100) -> None:
   footer {{ color: #888; font-size: .8rem; margin-top: 2rem; }}
 </style></head><body>
 
+<p><a href="search.html">Search the journals &rarr;</a></p>
 <h1>French Scouting Journals — Text Analysis</h1>
 <p class="sub">Word counts and sentiment over {year_range}, from digitized Gallica (BnF) issues.</p>
 

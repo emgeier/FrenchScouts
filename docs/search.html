@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Search — French Scouting Journals</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 960px;
+         margin: 2rem auto; padding: 0 1rem; color: #222; line-height: 1.5; }
+  nav a { color: #5c7cfa; text-decoration: none; }
+  h1 { margin-bottom: .2rem; }
+  .sub { color: #666; margin-top: 0; }
+  form { display: flex; gap: .5rem; margin: 1.2rem 0 .4rem; }
+  input[type=search] { flex: 1; font-size: 1.1rem; padding: .5rem .7rem; border: 1px solid #bbb; border-radius: 6px; }
+  button { font-size: 1rem; padding: .5rem 1rem; border: 0; border-radius: 6px; background: #333; color: #fff; cursor: pointer; }
+  #status { color: #666; font-size: .9rem; margin: .5rem 0 1rem; }
+  .issue { margin: 1.5rem 0 .3rem; padding-bottom: .2rem; border-bottom: 2px solid #eee; }
+  .issue h3 { margin: 0; font-size: 1.05rem; }
+  .issue .meta { color: #666; font-size: .85rem; }
+  .hit { margin: .6rem 0; padding-left: .8rem; border-left: 3px solid #dbe4ff; }
+  .hit .pg { font-size: .8rem; font-weight: 600; }
+  .hit .pg a { color: #5c7cfa; text-decoration: none; }
+  .hit .pg a:hover { text-decoration: underline; }
+  .hit .txt { font-size: .92rem; }
+  mark { background: #ffe066; padding: 0 1px; }
+  .note { background: #fff8e1; border-left: 4px solid #ffb300; padding: .6rem 1rem; }
+  #more { display: none; margin: 1rem 0; background: #5c7cfa; }
+  footer { color: #888; font-size: .8rem; margin-top: 2rem; }
+</style></head><body>
+<nav><a href="index.html">&larr; Analysis report</a></nav>
+<h1>Search the Journals</h1>
+<p class="sub">Type a word or phrase to find every page that contains it. Matching ignores case and accents.</p>
+<form id="f" role="search">
+  <input type="search" id="q" placeholder="e.g. jamboree, camp, Baden-Powell" autofocus autocomplete="off" aria-label="Search term"/>
+  <button type="submit">Search</button>
+</form>
+<div id="status">Loading index…</div>
+<div id="results"></div>
+<button id="more" type="button">Show more results</button>
+<footer>OCR text from gallica.bnf.fr. OCR errors mean some occurrences will be missed. Text is the cleaned OCR, split into excerpts (page numbers are not available yet); links open the issue on Gallica.</footer>
+<script>
+(function () {
+  var CONTEXT = 250, BATCH = 100;
+  var issues = [], loaded = false, hits = [], shown = 0, term = "";
+  var $q = document.getElementById("q"), $s = document.getElementById("status"),
+      $r = document.getElementById("results"), $more = document.getElementById("more");
+
+  // Length-preserving fold: lowercase and drop accents char by char, so indexes
+  // found in the folded text map 1:1 onto the original text.
+  function fold(s) {
+    var out = "";
+    for (var i = 0; i < s.length; i++) {
+      var c = s[i].normalize("NFD")[0].toLowerCase();
+      out += c.length === 1 ? c : s[i];
+    }
+    return out;
+  }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) {
+    return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+
+  fetch("search-index.json").then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function (data) {
+    issues = data;
+    issues.forEach(function (it) { it.pages.forEach(function (p) { p.push(fold(p[1])); }); });
+    var np = issues.reduce(function (n, i) { return n + i.pages.length; }, 0);
+    loaded = true;
+    $s.textContent = issues.length + " issues, " + np.toLocaleString() + " pages indexed.";
+    var qs = new URLSearchParams(location.search).get("q");
+    if (qs) { $q.value = qs; run(); }
+  }).catch(function () {
+    $s.innerHTML = '<span class="note">Search index not found. Run <code>python build_search.py</code> and publish <code>docs/search-index.json</code>. (If opening this file locally, serve it with <code>python -m http.server -d docs</code>.)</span>';
+  });
+
+  function run() {
+    if (!loaded) return;
+    term = $q.value.trim().replace(/\s+/g, " ");
+    $r.innerHTML = ""; $more.style.display = "none"; hits = []; shown = 0;
+    history.replaceState(null, "", term ? "?q=" + encodeURIComponent(term) : location.pathname);
+    if (term.length < 2) { $s.textContent = "Enter at least 2 characters."; return; }
+    var ft = fold(term), pageCount = 0, total = 0;
+    issues.forEach(function (it) {
+      var list = [];
+      it.pages.forEach(function (p) {
+        var idx = p[2].indexOf(ft), n = 0, first = -1;
+        while (idx !== -1) { if (first < 0) first = idx; n++; idx = p[2].indexOf(ft, idx + ft.length); }
+        if (n) { list.push({p: p[0], text: p[1], at: first, n: n}); total += n; }
+      });
+      if (list.length) { pageCount += list.length; hits.push({issue: it, pages: list}); }
+    });
+    $s.textContent = total ? total.toLocaleString() + " occurrences on " + pageCount.toLocaleString() +
+      " pages in " + hits.length + " issues." : "No matches for “" + term + "”.";
+    render();
+  }
+
+  function snippet(h) {
+    var a = Math.max(0, h.at - CONTEXT), b = Math.min(h.text.length, h.at + term.length + CONTEXT);
+    return (a > 0 ? "…" : "") + esc(h.text.slice(a, h.at)) + "<mark>" +
+      esc(h.text.slice(h.at, h.at + term.length)) + "</mark>" +
+      esc(h.text.slice(h.at + term.length, b)) + (b < h.text.length ? "…" : "");
+  }
+
+  function render() {
+    var count = 0, html = "";
+    while (shown < hits.length && count < BATCH) {
+      var g = hits[shown++], it = g.issue;
+      html += '<div class="issue"><h3>' + esc(it.title) + '</h3><div class="meta">' + esc(it.date) +
+        ' · ' + esc(it.ark) + ' · ' + g.pages.length + ' ' + (it.kind === "page" ? "page" : "excerpt") + (g.pages.length > 1 ? "s" : "") + ' with matches</div></div>';
+      g.pages.forEach(function (h) {
+        count++;
+        var isPage = it.kind === "page";
+        var label = isPage ? "Page " + h.p : "Excerpt " + h.p;
+        var url = "https://gallica.bnf.fr/ark:/12148/" + encodeURIComponent(it.ark) + (isPage ? "/f" + h.p + ".item" : "");
+        html += '<div class="hit"><div class="pg"><a target="_blank" rel="noopener" href="' + url + '">' + label + '</a>' +
+          (h.n > 1 ? ' <span style="font-weight:400;color:#888">(' + h.n + ' matches)</span>' : '') +
+          '</div><div class="txt">' + snippet(h) + '</div></div>';
+      });
+    }
+    $r.insertAdjacentHTML("beforeend", html);
+    $more.style.display = shown < hits.length ? "inline-block" : "none";
+  }
+
+  document.getElementById("f").addEventListener("submit", function (e) { e.preventDefault(); run(); });
+  $more.addEventListener("click", render);
+})();
+</script>
+</body></html>

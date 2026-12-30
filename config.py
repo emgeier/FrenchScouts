@@ -38,5 +38,31 @@ USER_AGENT = (
     "(KHTML, like Gecko) Chrome/120.0 Safari/537.36 FrenchScouts-PoC/0.1 (research)"
 )
 
+# ── Study scope ──────────────────────────────────────────────────────────────
+# Analysis only includes issues dated within this range (inclusive). Issues
+# outside it stay cached in data/ but are skipped by analyze/violence/top_words.
+# Issues with no readable date are kept.
+YEAR_MIN = 1930
+YEAR_MAX = 1940
+# Only these journals are analyzed; anything else fetched by mistake is skipped.
+JOURNAL_TITLE_PREFIXES = ("Le Scout de France", "Le Scout : revue des Scouts de France")
+
+
+def in_scope(ark: str) -> bool:
+    """True if the ark is one of our journals and dated within YEAR_MIN..YEAR_MAX."""
+    import json
+    import re
+    meta_file = RAW_DIR / f"{ark}.meta.json"
+    if not meta_file.exists():
+        return True
+    meta = json.loads(meta_file.read_text(encoding="utf-8"))
+    title = meta.get("title", "")
+    if title and not title.startswith(JOURNAL_TITLE_PREFIXES):
+        return False
+    date = meta.get("date", "")
+    m = re.search(r"\b(18|19|20)\d{2}\b", date)
+    return not m or YEAR_MIN <= int(m.group(0)) <= YEAR_MAX
+
+
 # ── spaCy ────────────────────────────────────────────────────────────────────
 SPACY_MODEL = "fr_core_news_md"

@@ -1,131 +1,91 @@
 ark,title,date,year,total_words,violence_count,violence_rate_per_1k,war_combat,physical_violence,weapons,conflict_aggression
-bpt6k2355622p,,,,10005,53,5.297,19,16,13,5
-bpt6k2355634w,,,,6138,31,5.051,23,5,0,3
-bpt6k23555475,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1926-01-15,1926.0,4986,45,9.025,30,12,2,1
-bpt6k2355548k,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1926-02-15,1926.0,4579,36,7.862,17,6,9,4
-bpt6k23555490,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1926-03-15,1926.0,4387,45,10.258,21,9,4,11
-bpt6k2355550n,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1926-04-15,1926.0,5508,59,10.712,32,14,10,3
-bpt6k23555512,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1926-05-15,1926.0,4804,36,7.494,30,2,1,3
-bpt6k2355552g,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1926-06-01,1926.0,6326,60,9.485,26,15,5,14
-bpt6k2355553w,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1926-07-01,1926.0,9278,70,7.545,45,12,6,7
-bpt6k23555549,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1926-11-01,1926.0,9345,77,8.24,45,11,9,12
-bpt6k2355555q,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1926-12-25,1926.0,11745,55,4.683,36,14,4,1
-bpt6k23555564,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1927-01-01,1927.0,9540,66,6.918,53,8,0,5
-bpt6k2355557j,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1927-02-01,1927.0,11512,134,11.64,75,31,16,12
-bpt6k2355558z,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1927-03-01,1927.0,7693,39,5.07,22,12,4,1
-bpt6k2355559c,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1927-04-01,1927.0,12594,82,6.511,50,20,6,6
-bpt6k23555601,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1927-05-01,1927.0,10871,78,7.175,69,3,1,5
-bpt6k2355561f,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1927-06-01,1927.0,10086,91,9.022,52,18,4,17
-bpt6k2355562v,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1927-07-01,1927.0,12501,97,7.759,42,31,15,9
-bpt6k23555638,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1927-08-01,1927.0,9328,54,5.789,33,10,3,8
-bpt6k23555794,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1927-08-12,1927.0,1105,2,1.81,2,0,0,0
-bpt6k2355580s,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1927-08-13,1927.0,2185,22,10.069,16,5,0,1
-bpt6k23555816,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1927-08-15,1927.0,330,1,3.03,0,1,0,0
-bpt6k2355582m,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1927-08-16,1927.0,4065,31,7.626,21,6,2,2
-bpt6k2355564p,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1927-09-01,1927.0,8707,28,3.216,16,6,3,3
-bpt6k23555653,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1927-10-01,1927.0,8925,49,5.49,35,10,2,2
-bpt6k2355566h,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1927-11-01,1927.0,7871,70,8.893,50,11,4,5
-bpt6k2355567x,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1927-12-25,1927.0,10997,62,5.638,14,24,16,8
-bpt6k2355568b,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1928-01-01,1928.0,6806,59,8.669,28,11,12,8
-bpt6k2355569r,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1928-02-01,1928.0,7591,49,6.455,31,9,4,5
-bpt6k2355570d,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1928-03-01,1928.0,10325,61,5.908,38,14,5,4
-bpt6k2355571t,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1928-04-01,1928.0,8019,77,9.602,50,18,5,4
-bpt6k23555727,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1928-05-01,1928.0,6471,46,7.109,36,6,2,2
-bpt6k2355573n,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1928-06-01,1928.0,9288,52,5.599,44,4,3,1
-bpt6k23555742,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1928-07-01,1928.0,10722,71,6.622,54,7,1,9
-bpt6k2355575g,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1928-08-01,1928.0,10435,68,6.517,57,9,1,1
-bpt6k2355576w,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1928-09-01,1928.0,8233,53,6.438,38,11,1,3
-bpt6k23555779,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1928-10-01,1928.0,6946,53,7.63,20,11,14,8
-bpt6k2355578q,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1928-11-01,1928.0,11022,66,5.988,33,24,4,5
-bpt6k2355617c,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1929,1929.0,11158,150,13.443,80,32,24,14
-bpt6k23555831,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1929-01-01,1929.0,9104,38,4.174,30,6,1,1
-bpt6k2355584f,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1929-02-01,1929.0,8326,54,6.486,31,18,1,4
-bpt6k2355585v,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1929-03-01,1929.0,8607,68,7.901,61,4,1,2
-bpt6k23555868,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1929-04-01,1929.0,8384,55,6.56,29,13,8,5
-bpt6k2355587p,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1929-05-01,1929.0,8413,81,9.628,46,16,7,12
-bpt6k23555883,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1929-06-01,1929.0,6927,54,7.796,45,2,5,2
-bpt6k2355589h,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1929-07-01,1929.0,9596,56,5.836,49,7,0,0
-bpt6k23555905,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1929-09-01,1929.0,8726,22,2.521,19,3,0,0
-bpt6k2355591k,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1929-10-01,1929.0,8684,45,5.182,39,4,1,1
-bpt6k23555920,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1929-10-15,1929.0,8223,70,8.513,35,23,3,9
-bpt6k2355593d,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1929-11-01,1929.0,7156,46,6.428,25,11,3,7
-bpt6k2355594t,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1929-11-15,1929.0,7113,46,6.467,24,18,0,4
-bpt6k23555957,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1929-12-01,1929.0,6973,36,5.163,30,5,0,1
-bpt6k2355596n,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-01-01,1930.0,8855,32,3.614,22,6,0,4
-bpt6k23555972,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-01-15,1930.0,7446,8,1.074,2,3,2,1
-bpt6k2355598g,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-02-01,1930.0,5653,21,3.715,19,2,0,0
-bpt6k2355599w,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-02-15,1930.0,8073,52,6.441,33,13,1,5
-bpt6k23556003,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-03-01,1930.0,10750,87,8.093,57,21,2,7
-bpt6k2355601h,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-03-15,1930.0,10637,61,5.735,34,22,1,4
-bpt6k2355602x,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-04-01,1930.0,12302,56,4.552,29,20,2,5
-bpt6k2355603b,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-04-15,1930.0,9049,67,7.404,39,15,4,9
-bpt6k2355604r,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-05-01,1930.0,11907,70,5.879,29,31,3,7
-bpt6k23556055,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-05-15,1930.0,11916,82,6.882,34,32,5,11
-bpt6k2355606k,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-06-01,1930.0,6269,47,7.497,27,13,3,4
-bpt6k23556070,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-06-15,1930.0,9129,62,6.792,36,22,1,3
-bpt6k2355608d,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-07-01,1930.0,11229,64,5.7,43,16,1,4
-bpt6k2355609t,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-07-15,1930.0,10775,85,7.889,54,19,6,6
-bpt6k2355610g,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-08-01,1930.0,10811,58,5.365,26,20,5,7
-bpt6k2355611w,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-09-01,1930.0,12459,87,6.983,46,26,10,5
-bpt6k23556129,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-10-01,1930.0,10847,54,4.978,38,12,2,2
-bpt6k2355613q,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-10-15,1930.0,14665,77,5.251,35,31,2,9
-bpt6k23556144,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-11-01,1930.0,14762,74,5.013,36,20,1,17
-bpt6k2355615j,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-11-15,1930.0,16961,105,6.191,45,45,4,11
-bpt6k2355616z,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-12-01,1930.0,12909,69,5.345,40,18,5,6
-bpt6k2355618s,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-01-01,1931.0,17612,143,8.119,67,40,24,12
-bpt6k23556196,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-01-15,1931.0,10483,50,4.77,35,4,1,10
-bpt6k2355620v,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-02-01,1931.0,16312,82,5.027,41,23,4,14
-bpt6k23556218,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-02-15,1931.0,12892,67,5.197,39,16,8,4
-bpt6k23556233,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-03-15,1931.0,12056,61,5.06,30,22,5,4
-bpt6k2355624h,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-04-01,1931.0,5329,57,10.696,18,11,16,12
-bpt6k2355625x,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-04-15,1931.0,6573,37,5.629,25,8,1,3
-bpt6k2355626b,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-05-01,1931.0,8398,62,7.383,50,7,1,4
-bpt6k2355627r,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-05-15,1931.0,12898,92,7.133,58,17,6,11
-bpt6k23556285,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-06-01,1931.0,13222,61,4.614,38,14,3,6
-bpt6k2355629k,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-06-15,1931.0,13842,108,7.802,72,15,11,10
-bpt6k23556307,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-07-01,1931.0,10659,75,7.036,50,12,6,7
-bpt6k2355631n,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-07-15,1931.0,11360,76,6.69,55,9,7,5
-bpt6k23556322,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-08-01,1931.0,10490,33,3.146,18,12,2,1
-bpt6k2355633g,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-09-01,1931.0,11668,67,5.742,43,17,5,2
-bpt6k23556359,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-10-15,1931.0,9089,50,5.501,43,5,2,0
-bpt6k2355636q,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-11-01,1931.0,5375,33,6.14,29,3,0,1
-bpt6k23556374,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-11-15,1931.0,9721,67,6.892,49,15,2,1
-bpt6k2355638j,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-12-01,1931.0,6218,22,3.538,16,4,1,1
-bpt6k2355639z,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-12-25,1931.0,9358,59,6.305,37,17,1,4
-bpt6k2355640m,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-01-01,1932.0,9029,44,4.873,33,10,0,1
-bpt6k23556411,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-01-15,1932.0,5436,26,4.783,11,15,0,0
-bpt6k2355642f,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-02-01,1932.0,5975,35,5.858,17,15,3,0
-bpt6k2355643v,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-02-15,1932.0,9715,35,3.603,26,7,0,2
-bpt6k23556448,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-03-01,1932.0,6305,39,6.186,29,6,3,1
-bpt6k2355645p,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-03-15,1932.0,10940,56,5.119,34,12,7,3
-bpt6k23556463,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-04-01,1932.0,9257,55,5.941,36,13,1,5
-bpt6k2355647h,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-04-15,1932.0,6750,45,6.667,22,14,4,5
-bpt6k2355648x,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-05-01,1932.0,7928,43,5.424,22,11,4,6
-bpt6k2355649b,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-05-15,1932.0,11144,95,8.525,65,17,4,9
-bpt6k23556500,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-06-01,1932.0,3907,27,6.911,13,4,3,7
-bpt6k2355651d,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-06-15,1932.0,12525,89,7.106,62,21,1,5
-bpt6k2355652t,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-07-01,1932.0,11082,93,8.392,46,41,3,3
-bpt6k23556537,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-07-15,1932.0,11123,83,7.462,55,13,5,10
-bpt6k2355654n,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-08-01,1932.0,13111,78,5.949,42,25,4,7
-bpt6k23556552,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-09-15,1932.0,11220,107,9.537,66,20,9,12
-bpt6k2355656g,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-10-01,1932.0,7177,42,5.852,15,13,8,6
-bpt6k2355657w,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-10-15,1932.0,10363,49,4.728,28,11,6,4
-bpt6k23556589,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-11-01,1932.0,10733,61,5.683,24,25,10,2
-bpt6k2355659q,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-12-01,1932.0,13926,64,4.596,28,25,3,8
-bpt6k2355660c,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-12-25,1932.0,11105,104,9.365,27,31,26,20
-bpt6k2355661s,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1933-01-01,1933.0,8833,60,6.793,21,27,3,9
-bpt6k23556626,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1933-01-15,1933.0,8384,61,7.276,16,22,13,10
-bpt6k2355663m,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1933-02-15,1933.0,9476,62,6.543,38,15,2,7
-bpt6k23556641,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1933-03-15,1933.0,11279,52,4.61,25,13,0,14
-bpt6k2355665f,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1933-04-01,1933.0,12721,85,6.682,38,31,5,11
-bd6t5337217v,Le Scout : revue des Scouts de France,1934-04-05,1934.0,9837,53,5.388,15,25,1,12
-bd6t5334368f,Le Scout : revue des Scouts de France,1938-05-20,1938.0,8445,58,6.868,30,23,0,5
-bd6t53343795,Le Scout : revue des Scouts de France,1938-11-05,1938.0,10190,79,7.753,46,29,1,3
-bd6t53372891,Le Scout : revue des Scouts de France,1939-05-05,1939.0,10460,30,2.868,13,13,1,3
-bd6t5337290z,Le Scout : revue des Scouts de France,1939-05-20,1939.0,10990,57,5.187,19,29,7,2
-bd6t5337294g,Le Scout : revue des Scouts de France,1939-07-20,1939.0,12039,63,5.233,28,24,2,9
-bd6t5337325r,Le Scout : revue des Scouts de France,1939-10-05,1939.0,8968,64,7.136,54,6,2,2
-bd6t5337327h,Le Scout : revue des Scouts de France,1939-11-05,1939.0,9773,99,10.13,52,19,7,21
-bd6t5337328w,Le Scout : revue des Scouts de France,1939-11-20,1939.0,8472,70,8.263,20,26,7,17
-bd6t53373298,Le Scout : revue des Scouts de France,1939-12-05,1939.0,9287,72,7.753,39,19,6,8
-bd6t53373306,Le Scout : revue des Scouts de France,1939-12-20,1939.0,8642,95,10.993,37,15,20,23
+bpt6k2355596n,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-01-01,1930,8855,32,3.614,22,6,0,4
+bpt6k23555972,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-01-15,1930,7446,8,1.074,2,3,2,1
+bpt6k2355598g,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-02-01,1930,5653,21,3.715,19,2,0,0
+bpt6k2355599w,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-02-15,1930,8073,52,6.441,33,13,1,5
+bpt6k23556003,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-03-01,1930,10750,87,8.093,57,21,2,7
+bpt6k2355601h,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-03-15,1930,10637,61,5.735,34,22,1,4
+bpt6k2355602x,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-04-01,1930,12302,56,4.552,29,20,2,5
+bpt6k2355603b,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-04-15,1930,9049,67,7.404,39,15,4,9
+bpt6k2355604r,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-05-01,1930,11907,70,5.879,29,31,3,7
+bpt6k23556055,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-05-15,1930,11916,82,6.882,34,32,5,11
+bpt6k2355606k,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-06-01,1930,6269,47,7.497,27,13,3,4
+bpt6k23556070,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-06-15,1930,9129,62,6.792,36,22,1,3
+bpt6k2355608d,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-07-01,1930,11229,64,5.7,43,16,1,4
+bpt6k2355609t,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-07-15,1930,10775,85,7.889,54,19,6,6
+bpt6k2355610g,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-08-01,1930,10811,58,5.365,26,20,5,7
+bpt6k2355611w,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-09-01,1930,12459,87,6.983,46,26,10,5
+bpt6k23556129,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-10-01,1930,10847,54,4.978,38,12,2,2
+bpt6k2355613q,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-10-15,1930,14665,77,5.251,35,31,2,9
+bpt6k23556144,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-11-01,1930,14762,74,5.013,36,20,1,17
+bpt6k2355615j,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-11-15,1930,16961,105,6.191,45,45,4,11
+bpt6k2355616z,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1930-12-01,1930,12909,69,5.345,40,18,5,6
+bpt6k2355618s,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-01-01,1931,17612,143,8.119,67,40,24,12
+bpt6k23556196,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-01-15,1931,10483,50,4.77,35,4,1,10
+bpt6k2355620v,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-02-01,1931,16312,82,5.027,41,23,4,14
+bpt6k23556218,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-02-15,1931,12892,67,5.197,39,16,8,4
+bpt6k2355622p,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-03-01,1931,10005,53,5.297,19,16,13,5
+bpt6k23556233,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-03-15,1931,12056,61,5.06,30,22,5,4
+bpt6k2355624h,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-04-01,1931,5329,57,10.696,18,11,16,12
+bpt6k2355625x,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-04-15,1931,6573,37,5.629,25,8,1,3
+bpt6k2355626b,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-05-01,1931,8398,62,7.383,50,7,1,4
+bpt6k2355627r,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-05-15,1931,12898,92,7.133,58,17,6,11
+bpt6k23556285,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-06-01,1931,13222,61,4.614,38,14,3,6
+bpt6k2355629k,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-06-15,1931,13842,108,7.802,72,15,11,10
+bpt6k23556307,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-07-01,1931,10659,75,7.036,50,12,6,7
+bpt6k2355631n,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-07-15,1931,11360,76,6.69,55,9,7,5
+bpt6k23556322,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-08-01,1931,10490,33,3.146,18,12,2,1
+bpt6k2355633g,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-09-01,1931,11668,67,5.742,43,17,5,2
+bpt6k2355634w,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-10-01,1931,6138,31,5.051,23,5,0,3
+bpt6k23556359,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-10-15,1931,9089,50,5.501,43,5,2,0
+bpt6k2355636q,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-11-01,1931,5375,33,6.14,29,3,0,1
+bpt6k23556374,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-11-15,1931,9721,67,6.892,49,15,2,1
+bpt6k2355638j,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-12-01,1931,6218,22,3.538,16,4,1,1
+bpt6k2355639z,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1931-12-25,1931,9358,59,6.305,37,17,1,4
+bpt6k2355640m,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-01-01,1932,9029,44,4.873,33,10,0,1
+bpt6k23556411,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-01-15,1932,5436,26,4.783,11,15,0,0
+bpt6k2355642f,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-02-01,1932,5975,35,5.858,17,15,3,0
+bpt6k2355643v,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-02-15,1932,9715,35,3.603,26,7,0,2
+bpt6k23556448,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-03-01,1932,6305,39,6.186,29,6,3,1
+bpt6k2355645p,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-03-15,1932,10940,56,5.119,34,12,7,3
+bpt6k23556463,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-04-01,1932,9257,55,5.941,36,13,1,5
+bpt6k2355647h,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-04-15,1932,6750,45,6.667,22,14,4,5
+bpt6k2355648x,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-05-01,1932,7928,43,5.424,22,11,4,6
+bpt6k2355649b,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-05-15,1932,11144,95,8.525,65,17,4,9
+bpt6k23556500,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-06-01,1932,3907,27,6.911,13,4,3,7
+bpt6k2355651d,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-06-15,1932,12525,89,7.106,62,21,1,5
+bpt6k2355652t,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-07-01,1932,11082,93,8.392,46,41,3,3
+bpt6k23556537,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-07-15,1932,11123,83,7.462,55,13,5,10
+bpt6k2355654n,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-08-01,1932,13111,78,5.949,42,25,4,7
+bpt6k23556552,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-09-15,1932,11220,107,9.537,66,20,9,12
+bpt6k2355656g,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-10-01,1932,7177,42,5.852,15,13,8,6
+bpt6k2355657w,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-10-15,1932,10363,49,4.728,28,11,6,4
+bpt6k23556589,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-11-01,1932,10733,61,5.683,24,25,10,2
+bpt6k2355659q,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-12-01,1932,13926,64,4.596,28,25,3,8
+bpt6k2355660c,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1932-12-25,1932,11105,104,9.365,27,31,26,20
+bpt6k2355661s,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1933-01-01,1933,8833,60,6.793,21,27,3,9
+bpt6k23556626,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1933-01-15,1933,8384,61,7.276,16,22,13,10
+bpt6k2355663m,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1933-02-15,1933,9476,62,6.543,38,15,2,7
+bpt6k23556641,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1933-03-15,1933,11279,52,4.61,25,13,0,14
+bpt6k2355665f,Le Scout de France : revue officielle de la Fédération nationale catholique des scouts de France,1933-04-01,1933,12721,85,6.682,38,31,5,11
+bd6t5337217v,Le Scout : revue des Scouts de France,1934-04-05,1934,9837,53,5.388,15,25,1,12
+bd6t5334368f,Le Scout : revue des Scouts de France,1938-05-20,1938,8445,58,6.868,30,23,0,5
+bd6t53343795,Le Scout : revue des Scouts de France,1938-11-05,1938,10190,79,7.753,46,29,1,3
+bd6t53372891,Le Scout : revue des Scouts de France,1939-05-05,1939,10460,30,2.868,13,13,1,3
+bd6t5337290z,Le Scout : revue des Scouts de France,1939-05-20,1939,10990,57,5.187,19,29,7,2
+bd6t5337294g,Le Scout : revue des Scouts de France,1939-07-20,1939,12039,63,5.233,28,24,2,9
+bd6t5337325r,Le Scout : revue des Scouts de France,1939-10-05,1939,8968,64,7.136,54,6,2,2
+bd6t5337327h,Le Scout : revue des Scouts de France,1939-11-05,1939,9773,99,10.13,52,19,7,21
+bd6t5337328w,Le Scout : revue des Scouts de France,1939-11-20,1939,8472,70,8.263,20,26,7,17
+bd6t53373298,Le Scout : revue des Scouts de France,1939-12-05,1939,9287,72,7.753,39,19,6,8
+bd6t53373306,Le Scout : revue des Scouts de France,1939-12-20,1939,8642,95,10.993,37,15,20,23
+bd6t5337237j,Le Scout : revue des Scouts de France,1940-01-05,1940,10259,69,6.726,25,34,1,9
+bd6t5337238x,Le Scout : revue des Scouts de France,1940-01-20,1940,9679,90,9.298,40,35,2,13
+bd6t53372399,Le Scout : revue des Scouts de France,1940-02-05,1940,10603,68,6.413,38,14,10,6
+bd6t53372407,Le Scout : revue des Scouts de France,1940-03-05,1940,7521,87,11.568,41,25,13,8
+bd6t5337241m,Le Scout : revue des Scouts de France,1940-03-20,1940,7771,92,11.839,28,33,4,27
+bd6t53372420,Le Scout : revue des Scouts de France,1940-04-05,1940,8842,58,6.56,37,14,3,4
+bd6t5337243c,Le Scout : revue des Scouts de France,1940-04-20,1940,7064,59,8.352,29,14,5,11
+bd6t5337244r,Le Scout : revue des Scouts de France,1940-05-05,1940,9993,58,5.804,36,15,1,6
+bd6t53372454,Le Scout : revue des Scouts de France,1940-05-20,1940,6576,52,7.908,15,20,6,11
+bd6t5337246h,Le Scout : revue des Scouts de France,1940-06-05,1940,9297,53,5.701,23,17,6,7

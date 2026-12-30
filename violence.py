@@ -83,6 +83,8 @@ def main() -> None:
     rows = []
     for i, f in enumerate(files, 1):
         ark = f.stem
+        if not config.in_scope(ark):
+            continue
         text = f.read_text(encoding="utf-8")
         if args.min_quality > 0 and ocr_quality(text) < args.min_quality:
             continue

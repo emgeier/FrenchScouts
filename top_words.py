@@ -54,6 +54,8 @@ def iter_clean_texts(min_quality: float):
     if not files:
         sys.exit("No cleaned files in data/clean — run: python clean.py (after fetch).")
     for f in files:
+        if not config.in_scope(f.stem):
+            continue
         text = f.read_text(encoding="utf-8")
         if min_quality > 0 and ocr_quality(text) < min_quality:
             continue
