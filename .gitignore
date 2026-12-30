@@ -1,0 +1,17 @@
+# Project
+data/raw*
+missing_candidates.txt
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# macOS
+.DS_Store

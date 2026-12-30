@@ -50,6 +50,10 @@ def _get(session: requests.Session, url: str) -> requests.Response | None:
                 print(f"  ALTCHA gate hit on {url} (attempt {attempt})")
                 time.sleep(min(2 ** attempt + random.random(), 30))
                 continue
+            if resp.status_code == 403 and "cloudflare" in resp.text[:3000].lower():
+                sys.exit(f"Blocked by Cloudflare (403) on {url}\n"
+                         "Your IP is blocked. Stopping; switch network/VPN and re-run "
+                         "(cached issues are skipped).")
             if resp.status_code == 200:
                 return resp
             if resp.status_code == 404:

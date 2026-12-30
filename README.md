@@ -148,3 +148,8 @@ two. To update it later, re-run `python report.py`, then
 
 - Rate limiting and a descriptive User-Agent are set in `config.py`. Please keep
   requests polite — Gallica is a shared public service. 
+
+python report.py                      # regenerate docs/index.html (already done for the latest change)
+git add docs/index.html report.py analyze.py visualize.py
+git commit -m "Link titles to Gallica, add full dates"
+git push origin main
