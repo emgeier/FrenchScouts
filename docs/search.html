@@ -20,6 +20,10 @@
   .hit .pg a { color: #5c7cfa; text-decoration: none; }
   .hit .pg a:hover { text-decoration: underline; }
   .hit .txt { font-size: .92rem; }
+  .hit .tog { color: #5c7cfa; cursor: pointer; background: none; border: 0; padding: 0; font: inherit; font-weight: 600; font-size: .8rem; }
+  .hit .tog:hover { text-decoration: underline; }
+  .issue h3 a { color: inherit; text-decoration: none; }
+  .issue h3 a:hover { color: #5c7cfa; text-decoration: underline; }
   mark { background: #ffe066; padding: 0 1px; }
   .note { background: #fff8e1; border-left: 4px solid #ffb300; padding: .6rem 1rem; }
   #more { display: none; margin: 1rem 0; background: #5c7cfa; }
@@ -27,19 +31,19 @@
 </style></head><body>
 <nav><a href="index.html">&larr; Analysis report</a></nav>
 <h1>Search the Journals</h1>
-<p class="sub">Type a word or phrase to find every page that contains it. Matching ignores case and accents.</p>
+<p class="sub">Type a word or phrase to find every page that contains it. Separate words with a comma to require all of them in the same page or excerpt (e.g. <em>jamboree, Hollande</em>). Matching ignores case and accents.</p>
 <form id="f" role="search">
-  <input type="search" id="q" placeholder="e.g. jamboree, camp, Baden-Powell" autofocus autocomplete="off" aria-label="Search term"/>
+  <input type="search" id="q" placeholder="e.g. jamboree, Hollande" autofocus autocomplete="off" aria-label="Search term"/>
   <button type="submit">Search</button>
 </form>
 <div id="status">Loading index…</div>
 <div id="results"></div>
 <button id="more" type="button">Show more results</button>
-<footer>OCR text from gallica.bnf.fr. OCR errors mean some occurrences will be missed. Text is the cleaned OCR, split into excerpts (page numbers are not available yet); links open the issue on Gallica.</footer>
+<footer>OCR text from gallica.bnf.fr. OCR errors mean some occurrences will be missed. Text is the cleaned OCR, split into excerpts (page numbers are not available yet); click an excerpt label to show it in full; journal titles link to the issue on Gallica.</footer>
 <script>
 (function () {
-  var CONTEXT = 250, BATCH = 100;
-  var issues = [], loaded = false, hits = [], shown = 0, term = "";
+  var CONTEXT = 600, BATCH = 100;
+  var issues = [], loaded = false, hits = [], shown = 0, term = "", terms = [];
   var $q = document.getElementById("q"), $s = document.getElementById("status"),
       $r = document.getElementById("results"), $more = document.getElementById("more");
 
@@ -71,19 +75,40 @@
     $s.innerHTML = '<span class="note">Search index not found. Run <code>python build_search.py</code> and publish <code>docs/search-index.json</code>. (If opening this file locally, serve it with <code>python -m http.server -d docs</code>.)</span>';
   });
 
+  function find(f, ft, wordEnd) {
+    var out = [], idx = f.indexOf(ft);
+    while (idx !== -1) {
+      var nx = f.charAt(idx + ft.length);
+      if (!wordEnd || !nx || !/[\p{L}\p{N}]/u.test(nx)) out.push(idx);
+      idx = f.indexOf(ft, idx + ft.length);
+    }
+    return out;
+  }
+
   function run() {
     if (!loaded) return;
-    term = $q.value.trim().replace(/\s+/g, " ");
-    $r.innerHTML = ""; $more.style.display = "none"; hits = []; shown = 0;
+    var wordEnd = /\s$/.test($q.value);
+    // Comma-separated terms must all occur in the same page/excerpt.
+    terms = $q.value.split(",").map(function (t) { return t.trim().replace(/\s+/g, " "); })
+      .filter(function (t) { return t; });
+    term = terms.join(", ");
+    $r.innerHTML = ""; all = []; $more.style.display = "none"; hits = []; shown = 0;
     history.replaceState(null, "", term ? "?q=" + encodeURIComponent(term) : location.pathname);
-    if (term.length < 2) { $s.textContent = "Enter at least 2 characters."; return; }
-    var ft = fold(term), pageCount = 0, total = 0;
+    if (!terms.length || terms.some(function (t) { return t.length < 2; })) {
+      $s.textContent = "Enter at least 2 characters per term."; return; }
+    var fts = terms.map(fold), pageCount = 0, total = 0;
     issues.forEach(function (it) {
       var list = [];
       it.pages.forEach(function (p) {
-        var idx = p[2].indexOf(ft), n = 0, first = -1;
-        while (idx !== -1) { if (first < 0) first = idx; n++; idx = p[2].indexOf(ft, idx + ft.length); }
-        if (n) { list.push({p: p[0], text: p[1], at: first, n: n}); total += n; }
+        var ranges = [], n = 0;
+        for (var k = 0; k < fts.length; k++) {
+          var pos = find(p[2], fts[k], wordEnd && k === fts.length - 1);
+          if (!pos.length) return;
+          n += pos.length;
+          pos.forEach(function (x) { ranges.push([x, x + fts[k].length]); });
+        }
+        ranges.sort(function (a, b) { return a[0] - b[0]; });
+        list.push({p: p[0], text: p[1], r: ranges, n: n}); total += n;
       });
       if (list.length) { pageCount += list.length; hits.push({issue: it, pages: list}); }
     });
@@ -92,25 +117,43 @@
     render();
   }
 
-  function snippet(h) {
-    var a = Math.max(0, h.at - CONTEXT), b = Math.min(h.text.length, h.at + term.length + CONTEXT);
-    return (a > 0 ? "…" : "") + esc(h.text.slice(a, h.at)) + "<mark>" +
-      esc(h.text.slice(h.at, h.at + term.length)) + "</mark>" +
-      esc(h.text.slice(h.at + term.length, b)) + (b < h.text.length ? "…" : "");
+  function marked(text, ranges, a, b) {
+    var out = "", last = a;
+    ranges.forEach(function (r) {
+      var s = Math.max(r[0], last), e = Math.min(r[1], b);
+      if (e <= s) return;
+      out += esc(text.slice(last, s)) + "<mark>" + esc(text.slice(s, e)) + "</mark>";
+      last = e;
+    });
+    return out + esc(text.slice(last, b));
   }
+
+  function snippet(h) {
+    var lo = h.r[0][0], hi = Math.max.apply(null, h.r.map(function (r) { return r[1]; }));
+    var a = Math.max(0, lo - CONTEXT), b = Math.min(h.text.length, hi + CONTEXT);
+    if (b - a > 2 * CONTEXT + 1500) b = Math.min(h.text.length, lo + CONTEXT + 1500);
+    return (a > 0 ? "…" : "") + marked(h.text, h.r, a, b) + (b < h.text.length ? "…" : "");
+  }
+
+  function full(h) { return marked(h.text, h.r, 0, h.text.length); }
+  var all = [];
 
   function render() {
     var count = 0, html = "";
     while (shown < hits.length && count < BATCH) {
       var g = hits[shown++], it = g.issue;
-      html += '<div class="issue"><h3>' + esc(it.title) + '</h3><div class="meta">' + esc(it.date) +
+      html += '<div class="issue"><h3><a target="_blank" rel="noopener" href="https://gallica.bnf.fr/ark:/12148/' +
+        encodeURIComponent(it.ark) + '">' + esc(it.title) + '</a></h3><div class="meta">' + esc(it.date) +
         ' · ' + esc(it.ark) + ' · ' + g.pages.length + ' ' + (it.kind === "page" ? "page" : "excerpt") + (g.pages.length > 1 ? "s" : "") + ' with matches</div></div>';
       g.pages.forEach(function (h) {
         count++;
         var isPage = it.kind === "page";
         var label = isPage ? "Page " + h.p : "Excerpt " + h.p;
         var url = "https://gallica.bnf.fr/ark:/12148/" + encodeURIComponent(it.ark) + (isPage ? "/f" + h.p + ".item" : "");
-        html += '<div class="hit"><div class="pg"><a target="_blank" rel="noopener" href="' + url + '">' + label + '</a>' +
+        var id = all.push(h) - 1;
+        html += '<div class="hit"><div class="pg">' + (isPage
+            ? '<a target="_blank" rel="noopener" href="' + url + '">' + label + '</a>'
+            : '<button type="button" class="tog" data-i="' + id + '" title="Show the whole excerpt">' + label + ' ▸</button>') +
           (h.n > 1 ? ' <span style="font-weight:400;color:#888">(' + h.n + ' matches)</span>' : '') +
           '</div><div class="txt">' + snippet(h) + '</div></div>';
       });
@@ -120,6 +163,15 @@
   }
 
   document.getElementById("f").addEventListener("submit", function (e) { e.preventDefault(); run(); });
+  $r.addEventListener("click", function (e) {
+    var b = e.target.closest(".tog"); if (!b) return;
+    var h = all[+b.dataset.i], t = b.closest(".hit").querySelector(".txt");
+    var open = b.dataset.open === "1";
+    t.innerHTML = open ? snippet(h) : full(h);
+    b.dataset.open = open ? "0" : "1";
+    b.textContent = b.textContent.replace(/[▸▾]$/, open ? "▸" : "▾");
+    b.title = open ? "Show the whole excerpt" : "Show less";
+  });
   $more.addEventListener("click", render);
 })();
 </script>
